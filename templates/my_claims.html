@@ -1,0 +1,45 @@
+{% extends "_base.html" %}
+{% block title %}My Claims{% endblock %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-4">
+    <h1 class="text-3xl font-bold text-gray-900">My Claimed Listings</h1>
+</div>
+
+<div class="table-wrapper">
+    <table class="min-w-full divide-y divide-gray-200">
+        <thead>
+            <tr>
+                <th class="table-header">Item</th>
+                <th class="table-header">Supplier</th>
+                <th class="table-header">Claimed On</th>
+                <th class="table-header"></th>
+            </tr>
+        </thead>
+        <tbody class="bg-white divide-y divide-gray-200">
+            {% for claim in claims %}
+            <tr class="table-row">
+                <td class="table-cell">
+                    <div class="flex items-center">
+                        <img src="{{ claim.listing.image_url }}" alt="{{ claim.listing.title }}" class="w-12 h-12 rounded-lg object-cover">
+                        <span class="ml-4 font-medium text-gray-900">{{ claim.listing.title }}</span>
+                    </div>
+                </td>
+                <td class="table-cell text-gray-600">{{ claim.listing.supplier.organization_name }}</td>
+                <td class="table-cell text-gray-600">{{ claim.claimed_at.strftime('%m/%d/%Y') }}</td>
+                <td class="table-cell text-right">
+                    <a href="{{ url_for('routes.listing_detail', listing_id=claim.listing.id) }}" class="btn btn-secondary-outline">
+                        View Details
+                    </a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4" class="text-center py-10 text-gray-500">You have not claimed any listings.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}

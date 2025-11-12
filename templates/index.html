@@ -1,0 +1,50 @@
+{% extends "_base.html" %}
+{% block title %}Welcome to FoodShare{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-lg shadow-xl overflow-hidden">
+    <!-- Hero Section -->
+    <div class="hero-section text-center p-12 md:p-20">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 text-primary-600 mx-auto mb-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 9.563C9 9.252 9.252 9 9.563 9h4.874c.311 0 .563.252.563.563v4.874c0 .311-.252.563-.563.563H9.563C9.252 15 9 14.748 9 14.437V9.564Z" />
+        </svg>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4">Reduce Waste, Share Abundance.</h1>
+        <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto">Connecting those with surplus food to those who need it most. Our platform makes it easy for businesses to donate and for charities to find food.</p>
+        <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <a href="{{ url_for('routes.register') }}" class="btn btn-primary btn-lg">
+                Get Started
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 ml-2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+            </a>
+            <a href="{{ url_for('routes.login') }}" class="btn btn-secondary btn-lg">
+                Login
+            </a>
+        </div>
+    </div>
+
+    <!-- How it Works Section -->
+    <div class="p-10 bg-light-bg">
+        <h2 class="text-3xl font-bold text-center text-gray-800 mb-10">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- Step 1 -->
+            <div class="how-it-works-step">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="step-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M18 9v6m-6-6v6m-6-6v6H4.5a2.25 2.25 0 0 0-2.25 2.25v2.25a2.25 2.25 0 0 0 2.25 2.25H6.75v-2.25a2.25 2.25 0 0 0-2.25-2.25H4.5V9.75a2.25 2.25 0 0 1 2.25-2.25h1.5a2.25 2.25 0 0 1 2.25 2.25V9Zm-6 0h1.5a2.25 2.25 0 0 1 2.25 2.25V9Zm6 0h1.5a2.25 2.25 0 0 1 2.25 2.25V9Zm-6 0V7.5a2.25 2.25 0 0 1 2.25-2.25h1.5A2.25 2.25 0 0 1 12 7.5v1.5m0 0v1.5a2.25 2.25 0 0 0 2.25 2.25h1.5a2.25 2.25 0 0 0 2.25-2.25V9.75m-6 0v1.5A2.25 2.25 0 0 0 12 13.5h1.5a2.25 2.25 0 0 0 2.25-2.25V9.75m0 0V7.5a2.25 2.25 0 0 1 2.25-2.25h1.5A2.25 2.25 0 0 1 18 7.5v1.5m-6 0h1.5" /></svg>
+                <h3 class="step-title">1. Register</h3>
+                <p class="step-description">Create an account as a <span class="font-semibold text-primary-700">Supplier</span> (like a restaurant) or a <span class="font-semibold text-primary-700">Consumer</span> (like an NGO).</p>
+            </div>
+            <!-- Step 2 -->
+            <div class="how-it-works-step">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="step-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25H5.25A2.25 2.25 0 0 1 3 18V7.875c0-.621.504-1.125 1.125-1.125H6.75" /></svg>
+                <h3 class="step-title">2. List or Browse</h3>
+                <p class="step-description"><span class="font-semibold text-primary-700">Suppliers</span> post surplus food, complete with photos. <span class="font-semibold text-primary-700">Consumers</span> browse all available listings.</p>
+            </div>
+            <!-- Step 3 -->
+            <div class="how-it-works-step">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="step-icon"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 0 1-1.043 3.296 3.745 3.745 0 0 1-3.296 1.043A3.745 3.745 0 0 1 12 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 0 1-3.296-1.043 3.745 3.745 0 0 1-1.043-3.296A3.745 3.745 0 0 1 3 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 0 1 1.043-3.296 3.746 3.746 0 0 1 3.296-1.043A3.745 3.745 0 0 1 12 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 0 1 3.296 1.043 3.746 3.746 0 0 1 1.043 3.296A3.745 3.745 0 0 1 21 12Z" /></svg>
+                <h3 class="step-title">3. Claim & Connect</h3>
+                <p class="step-description"><span class="font-semibold text-primary-700">Consumers</span> claim food with a single click. It's that simple to reduce waste and fight hunger.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

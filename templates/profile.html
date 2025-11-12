@@ -1,0 +1,41 @@
+{% extends "_base.html" %}
+{% block title %}Your Profile{% endblock %}
+
+{% block content %}
+<div class="flex justify-center">
+    <div class="form-card w-full max-w-2xl">
+        <div class="flex justify-center mb-6">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-20 h-20 text-primary-600"><path stroke-linecap="round" stroke-linejoin="round" d="M17.982 18.725A7.488 7.488 0 0 0 12 15.75a7.488 7.488 0 0 0-5.982 2.975m11.963 0a9 9 0 1 0-11.963 0m11.963 0A8.966 8.966 0 0 1 12 21a8.966 8.966 0 0 1-5.982-2.275M15 9.75a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>
+       </div>
+        <h2 class="text-3xl font-bold text-center text-gray-900 mb-6">Your Profile</h2>
+        
+        <div classs="space-y-4">
+            <div class="profile-field">
+                <span class="profile-label">Username</span>
+                <span class="profile-value">{{ user.username }}</span>
+            </div>
+            <div class="profile-field mt-4">
+                <span class="profile-label">Role</span>
+                <span class="profile-value capitalize">{{ user.role }}</span>
+            </div>
+            <div class="profile-field mt-4">
+                <span class="profile-label">Organization</span>
+                <span class="profile-value">{{ user.organization_name }}</span>
+            </div>
+            <div class="profile-field mt-4">
+                <span class="profile-label">Address</span>
+                <span class="profile-value">{{ user.address }}</span>
+            </div>
+            <div class="profile-field mt-4">
+                <span class="profile-label">Member Since</span>
+                <span class="profile-value">{{ user.created_at.strftime('%B %d, %Y') }}</span>
+            </div>
+        </div>
+
+        <a href="{{ url_for('routes.logout') }}" class="btn btn-secondary-outline w-full mt-8">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m12 0-3-3m0 0-3 3m3-3H9" /></svg>
+            Logout
+        </a>
+    </div>
+</div>
+{% endblock %}

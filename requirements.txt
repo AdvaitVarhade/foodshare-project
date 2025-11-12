@@ -1,0 +1,7 @@
+Flask
+Flask-SQLAlchemy
+Flask-Migrate
+psycopg2-binary
+boto3
+gunicorn
+python-dotenv
